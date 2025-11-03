@@ -1,0 +1,171 @@
+/* === RESET & BASE === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at top, #0f0f0f, #000);
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+/* === PLAYER CONTAINER === */
+.player {
+  position: relative;
+  max-width: 800px;
+  width: 100%;
+  background: #111;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  transition: box-shadow 0.3s ease;
+}
+
+.player:hover {
+  box-shadow: 0 0 40px rgba(0, 255, 255, 0.3), 0 0 60px rgba(0, 119, 255, 0.3);
+}
+
+/* === VIDEO === */
+.player__video.viewer {
+  width: 100%;
+  height: auto;
+  display: block;
+  cursor: pointer;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem 1rem 0 0;
+  transition: transform 0.3s ease;
+}
+
+.player__video.viewer:hover {
+  transform: scale(1.01);
+}
+
+/* === CONTROLS CONTAINER === */
+.player__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 0.8rem 1rem;
+  backdrop-filter: blur(12px);
+  transition: opacity 0.3s ease;
+  flex-wrap: wrap;
+}
+
+/* === BUTTONS === */
+.player__button {
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s, transform 0.1s;
+}
+
+.player__button:hover {
+  color: #00eaff;
+  transform: scale(1.2);
+}
+
+/* === TOGGLE BUTTON === */
+.toggle {
+  font-size: 1.5rem;
+}
+
+/* === SLIDERS === */
+.player__slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  width: 120px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.2);
+  outline: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.player__slider:hover {
+  background: linear-gradient(90deg, #00eaff, #0077ff);
+}
+
+.player__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #00eaff;
+  border-radius: 50%;
+  border: 2px solid #0077ff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.player__slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #0077ff;
+}
+
+/* Firefox */
+.player__slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #00eaff;
+  border-radius: 50%;
+  border: 2px solid #0077ff;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.player__slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  background: #0077ff;
+}
+
+/* === PROGRESS BAR === */
+.progress {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  transition: background 0.2s ease;
+}
+
+.progress:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.progress__filled {
+  width: 0%;
+  background: linear-gradient(90deg, #00eaff, #0077ff);
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.1s linear;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+  .player {
+    max-width: 95%;
+  }
+  .player__controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .player__slider {
+    width: 80px;
+  }
+  .player__button {
+    font-size: 1rem;
+  }
+}
